@@ -4,7 +4,7 @@ import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import { motion } from "motion/react";
 import { ButtonPlus } from "./ButtonPlus";
-import type { StoreAmenities } from "./PopupStores";
+import type { CustomStoreAmenity, StoreAmenities } from "./PopupStores";
 
 export interface StoreData {
   id: string;
@@ -19,6 +19,7 @@ export interface StoreData {
   images: string[];
   order?: number;
   amenities?: StoreAmenities; // comodidades — toggles per store (admin later)
+  customAmenities?: CustomStoreAmenity[];
   lat?: number;
   lng?: number;
 }

@@ -1,5 +1,7 @@
 "use client";
 
+import type { StoreAmenity } from "@/payload-types";
+
 import React, { useRef, useEffect, useState } from "react";
 import { StoreCard, StoreData } from "./StoreCard";
 import { PopupStores } from "./PopupStores";
@@ -191,7 +193,7 @@ export function StoresCards() {
     // 2. Fetch desde la API (Payload CMS) para actualizar
     const fetchStores = async () => {
       try {
-        const res = await fetch("/api/stores?limit=100&depth=1");
+        const res = await fetch("/api/stores?limit=100&depth=2");
         if (res.ok) {
           const data = await res.json();
           if (data && data.docs && Array.isArray(data.docs) && data.docs.length > 0) {
@@ -215,6 +217,15 @@ export function StoresCards() {
               // Amenity toggles — passed through when the admin panel provides them.
               amenities:
                 doc.amenities && typeof doc.amenities === "object" ? doc.amenities : undefined,
+              customAmenities: doc.customAmenities?.flatMap((amenity: number | StoreAmenity) =>
+                typeof amenity === "object" && amenity?.name
+                  ? [{
+                      id: amenity.id,
+                      label: amenity.name,
+                      iconUrl: typeof amenity.icon === "object" ? amenity.icon?.url ?? undefined : undefined,
+                    }]
+                  : [],
+              ),
             }));
 
             const currentStringified = localStorage.getItem(STORES_CACHE_KEY);
@@ -361,6 +372,7 @@ export function StoresCards() {
                 address: popupStore.address,
                 image: popupStore.images?.[0],
                 amenities: popupStore.amenities,
+                customAmenities: popupStore.customAmenities,
               }
             : null
         }

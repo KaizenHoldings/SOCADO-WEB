@@ -1,20 +1,25 @@
 "use client";
 
 import Image from "next/image";
+import { Tag } from "lucide-react";
 import { Fragment, useEffect, useRef, useState } from "react";
 
 /**
  * PopupStores — premium store-info modal adapted from the PopupStores prototype.
  * Left column: store name + info sections + animated amenity icon rail.
  * Right column: tall inset store photo. Raleway text, Outfit for digits.
- *
- * Amenities are plain booleans so an admin panel can toggle them per store later.
  */
 export interface StoreAmenities {
   kidsCorner: boolean;
   parking: boolean;
   petFriendly: boolean;
   freeWifi: boolean;
+}
+
+export interface CustomStoreAmenity {
+  id: number;
+  label: string;
+  iconUrl?: string;
 }
 
 export interface PopupStoreData {
@@ -24,6 +29,7 @@ export interface PopupStoreData {
   address?: string;
   image?: string;
   amenities?: StoreAmenities;
+  customAmenities?: CustomStoreAmenity[];
 }
 
 interface PopupStoresProps {
@@ -168,8 +174,14 @@ const RAIL_CYCLE_MS = 3000;
 
 /** Vertical animated amenity icon rail. Spotlight cycles top-to-bottom while
     idle; real hover pauses the cycle and takes priority. */
-function AmenityRail({ amenities }: { amenities: StoreAmenities }) {
-  const icons = AMENITY_ICONS.filter((i) => amenities[i.key]);
+function AmenityRail({
+  amenities,
+  customAmenities = [],
+}: {
+  amenities: StoreAmenities;
+  customAmenities?: CustomStoreAmenity[];
+}) {
+  const icons = [...AMENITY_ICONS.filter((icon) => amenities[icon.key]), ...customAmenities];
   const [autoIndex, setAutoIndex] = useState(0);
   const [paused, setPaused] = useState(false);
 
@@ -189,7 +201,7 @@ function AmenityRail({ amenities }: { amenities: StoreAmenities }) {
       >
         {icons.map((icon) => (
           <li
-            key={icon.key}
+            key={"key" in icon ? icon.key : icon.id}
             className="group relative flex items-center gap-3 rounded-xl cursor-default px-2 py-1.5 transition-all duration-300 ring-1 ring-transparent hover:ring-[#37738d]"
             title={icon.label}
           >
@@ -202,22 +214,35 @@ function AmenityRail({ amenities }: { amenities: StoreAmenities }) {
                 aria-hidden="true"
                 className="absolute inset-0 rounded-xl bg-[#f2eae6] transition-all duration-300 ease-out scale-75 opacity-0 group-hover:scale-100 group-hover:opacity-100"
               />
-              <svg
-                viewBox={icon.viewBox}
-                role="img"
-                aria-label={icon.label}
-                fill="currentColor"
-                className="relative h-[65%] w-[65%] transition-all duration-300 ease-out text-[#37738d]/80 group-hover:scale-110 group-hover:text-[#0a3547]"
-              >
-                <title>{icon.label}</title>
-                {icon.shapes.map((s, k) =>
-                  "d" in s ? (
-                    <path key={k} d={s.d} transform={s.transform} />
-                  ) : (
-                    <circle key={k} cx={s.cx} cy={s.cy} r={s.r} />
-                  ),
-                )}
-              </svg>
+              {"shapes" in icon ? (
+                <svg
+                  viewBox={icon.viewBox}
+                  role="img"
+                  aria-label={icon.label}
+                  fill="currentColor"
+                  className="relative h-[65%] w-[65%] transition-all duration-300 ease-out text-[#37738d]/80 group-hover:scale-110 group-hover:text-[#0a3547]"
+                >
+                  <title>{icon.label}</title>
+                  {icon.shapes.map((s, k) =>
+                    "d" in s ? (
+                      <path key={k} d={s.d} transform={s.transform} />
+                    ) : (
+                      <circle key={k} cx={s.cx} cy={s.cy} r={s.r} />
+                    ),
+                  )}
+                </svg>
+              ) : icon.iconUrl ? (
+                <Image
+                  src={icon.iconUrl}
+                  alt=""
+                  width={26}
+                  height={26}
+                  unoptimized
+                  className="relative h-[65%] w-[65%] object-contain"
+                />
+              ) : (
+                <Tag aria-hidden="true" className="relative h-[65%] w-[65%] text-celeste-socado" />
+              )}
             </span>
             
             {/* Text Label */}
@@ -322,7 +347,10 @@ export function PopupStores({ store, open, onClose }: PopupStoresProps) {
               </div>
             </div>
             <div className="mt-6 self-start">
-              <AmenityRail amenities={store.amenities ?? DEFAULT_AMENITIES} />
+              <AmenityRail
+                amenities={store.amenities ?? DEFAULT_AMENITIES}
+                customAmenities={store.customAmenities}
+              />
             </div>
           </div>
 

@@ -17,6 +17,7 @@ import { Quotes } from './collections/Quotes'
 import { CatCombos } from './collections/Cat_combos'
 import { CatCategories } from './collections/Cat_categories'
 import { Stores } from './collections/Stores'
+import { StoreAmenities } from './collections/StoreAmenities'
 import { DiscountRules } from './collections/DiscountRules'
 import { Taxes } from './collections/Taxes'
 import { HomeMenuSections } from './collections/HomeMenuSections'
@@ -57,7 +58,7 @@ export default buildConfig({
       ],
     },
   },
-  collections: [Users, Media, Macrocategories, Categories, SubCategories, Products, Promotions, Quotes, CatCombos, CatCategories, Stores, DiscountRules, Taxes, HomeMenuSections, PassTypes, Plans],
+  collections: [Users, Media, Macrocategories, Categories, SubCategories, Products, Promotions, Quotes, CatCombos, CatCategories, Stores, StoreAmenities, DiscountRules, Taxes, HomeMenuSections, PassTypes, Plans],
   globals: [WorkclubSettings],
   /**
    * Los registros por defecto de /workclub se crean al iniciar si faltan. El

@@ -101,6 +101,13 @@ export const Stores: CollectionConfig = {
       ]
     },
     {
+      name: 'customAmenities',
+      type: 'relationship',
+      relationTo: 'store-amenities',
+      hasMany: true,
+      label: 'Comodidades personalizadas',
+    },
+    {
       name: 'order',
       type: 'number',
       label: 'Posición (Orden en el carrusel)',

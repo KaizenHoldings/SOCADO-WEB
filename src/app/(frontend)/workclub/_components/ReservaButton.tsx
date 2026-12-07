@@ -1,4 +1,8 @@
 import { ArrowUpRight } from "lucide-react";
+import {
+  isWorkclubBookingUrl,
+  WorkclubBookingButton,
+} from "@/components/workclub/WorkclubBookingButton";
 import { WORKCLUB_RESERVA_ACCEPTS_PAQUETE } from "@/lib/constants/links";
 import { RESERVA_URL, isExternalUrl } from "../data";
 
@@ -97,6 +101,10 @@ export function ReservaButton({
         {content}
       </button>
     );
+  }
+
+  if (isWorkclubBookingUrl(destination)) {
+    return <WorkclubBookingButton className={classes}>{content}</WorkclubBookingButton>;
   }
 
   return (

@@ -9,11 +9,8 @@ import { useCartStore } from "@/lib/store/cart.store";
 import { EcommerceModal } from "@/components/catalog/EcommerceModal";
 import { PideAhoraSticker } from "@/components/catalog/PideAhoraSticker";
 import { useUIStore } from "@/lib/store/ui.store";
-import {
-  CATERING_SOLICITUD_PATH,
-  WORKCLUB_RESERVA_URL,
-  isExternalUrl,
-} from "@/lib/constants/links";
+import { CATERING_SOLICITUD_PATH } from "@/lib/constants/links";
+import { WorkclubBookingButton } from "@/components/workclub/WorkclubBookingButton";
 
 interface HeaderProps {
   activePage?: "home" | "catering" | "nosotros" | "workclub";
@@ -108,11 +105,6 @@ export function Header({
     `transition-colors hover:text-[#b45b38] ${
       activeSection === section ? "text-[#b45b38]" : ""
     }`;
-
-  /** Booking system: opened in a new tab only when it is an external URL. */
-  const reservaLinkProps = isExternalUrl(WORKCLUB_RESERVA_URL)
-    ? { target: "_blank", rel: "noopener noreferrer" }
-    : {};
 
   /**
    * Set by the catering view while its category bar is docked. The header
@@ -243,14 +235,12 @@ export function Header({
             )}
             {/* Inside /workclub the corner CTA becomes the booking entry point. */}
             {activePage === "workclub" && (
-              <a
-                href={WORKCLUB_RESERVA_URL}
-                {...reservaLinkProps}
+              <WorkclubBookingButton
                 className={`group hidden md:flex items-center gap-1.5 text-[14px] font-semibold tracking-wide transition-opacity hover:opacity-60 ${textColor}`}
               >
                 reserva ahora
                 <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </a>
+              </WorkclubBookingButton>
             )}
 
             {/* Menu Hamburguesa (Móvil) */}
@@ -385,14 +375,11 @@ export function Header({
           )}
 
           {activePage === "workclub" && (
-            <a
-              href={WORKCLUB_RESERVA_URL}
-              {...reservaLinkProps}
-              onClick={() => setIsMobileMenuOpen(false)}
+            <WorkclubBookingButton
               className="mt-6 flex items-center gap-2 rounded-full border-2 border-[#063547] px-8 py-3 text-lg font-bold transition-all hover:bg-[#063547] hover:text-white dark:border-[#f2eae6] dark:hover:bg-[#f2eae6] dark:hover:text-[#042430]"
             >
               reserva ahora <ArrowUpRight className="h-5 w-5" />
-            </a>
+            </WorkclubBookingButton>
           )}
         </nav>
       </div>

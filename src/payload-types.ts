@@ -78,6 +78,7 @@ export interface Config {
     'cat-combos': CatCombo;
     'cat-categories': CatCategory;
     stores: Store;
+    'store-amenities': StoreAmenity;
     'discount-rules': DiscountRule;
     taxes: Tax;
     'home-menu-sections': HomeMenuSection;
@@ -105,6 +106,7 @@ export interface Config {
     'cat-combos': CatCombosSelect<false> | CatCombosSelect<true>;
     'cat-categories': CatCategoriesSelect<false> | CatCategoriesSelect<true>;
     stores: StoresSelect<false> | StoresSelect<true>;
+    'store-amenities': StoreAmenitiesSelect<false> | StoreAmenitiesSelect<true>;
     'discount-rules': DiscountRulesSelect<false> | DiscountRulesSelect<true>;
     taxes: TaxesSelect<false> | TaxesSelect<true>;
     'home-menu-sections': HomeMenuSectionsSelect<false> | HomeMenuSectionsSelect<true>;
@@ -431,7 +433,19 @@ export interface Store {
     petFriendly?: boolean | null;
     freeWifi?: boolean | null;
   };
+  customAmenities?: (number | StoreAmenity)[] | null;
   order?: number | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "store-amenities".
+ */
+export interface StoreAmenity {
+  id: number;
+  name: string;
+  icon?: (number | null) | Media;
   updatedAt: string;
   createdAt: string;
 }
@@ -861,6 +875,10 @@ export interface PayloadLockedDocument {
         value: number | Store;
       } | null)
     | ({
+        relationTo: 'store-amenities';
+        value: number | StoreAmenity;
+      } | null)
+    | ({
         relationTo: 'discount-rules';
         value: number | DiscountRule;
       } | null)
@@ -1135,7 +1153,18 @@ export interface StoresSelect<T extends boolean = true> {
         petFriendly?: T;
         freeWifi?: T;
       };
+  customAmenities?: T;
   order?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "store-amenities_select".
+ */
+export interface StoreAmenitiesSelect<T extends boolean = true> {
+  name?: T;
+  icon?: T;
   updatedAt?: T;
   createdAt?: T;
 }
