@@ -51,7 +51,7 @@ export type HeroMedia = MediaConfig;
  */
 export const heroMedia: HeroMedia = {
   type: "video",
-  src: "/videos/workclub/hero-workclub.mp4",
+  src: "/videos/workclub/workclub_2.mp4",
   poster: "/images/cowork/workclub-hero.webp",
   alt: "espacio de socado workclub",
 };
