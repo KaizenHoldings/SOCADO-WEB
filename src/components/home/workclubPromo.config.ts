@@ -21,7 +21,7 @@ import type { MediaConfig } from "@/components/media/ImageOrVideo";
  */
 export const workclubPromoMedia: MediaConfig = {
   type: "image",
-  src: "/images/cowork/workclub-hero.webp",
+  src: "/images/cowork/bannerPrincipal.jpg",
   alt: "espacio de socado workclub",
 };
 

@@ -8,7 +8,7 @@ import {
   useScroll,
   useTransform,
 } from "motion/react";
-import { cierre, heroMedia } from "../data";
+import { cierre } from "../data";
 import { Reveal } from "./Reveal";
 import { ReservaButton } from "./ReservaButton";
 
@@ -19,9 +19,6 @@ import { ReservaButton } from "./ReservaButton";
  *
  * The growth is a `clip-path` interpolation, so nothing about the element's box
  * changes — no layout is animated and the copy on top never reflows.
- *
- * TODO: give this block its own photograph; it currently reuses the hero still
- * because it is the only workclub asset available.
  */
 
 const CLIP_INSET = "inset(0% 6% round 24px)";
@@ -42,8 +39,6 @@ export function Cierre() {
     [CLIP_INSET, CLIP_FULL],
   );
 
-  const still = heroMedia.type === "image" ? heroMedia.src : heroMedia.poster;
-
   return (
     <section
       ref={sectionRef}
@@ -55,8 +50,8 @@ export function Cierre() {
         className="relative h-[70vh] min-h-[420px] w-full overflow-hidden"
       >
         <Image
-          src={still}
-          alt={heroMedia.alt}
+          src="/images/cowork/bannersecundario.jpg"
+          alt="espacio de socado workclub"
           fill
           sizes="100vw"
           className="object-cover object-center"
