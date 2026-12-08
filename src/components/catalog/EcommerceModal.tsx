@@ -242,7 +242,7 @@ export function EcommerceModal({ isOpen, onClose }: EcommerceModalProps) {
 
               {/* Cards */}
               <div className="overflow-y-auto">
-                <div className="grid grid-cols-1 sm:grid-cols-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2">
                   {sorted.map((store, i) => (
                     <StoreModalCard 
                       key={store.id} 
@@ -272,7 +272,7 @@ function StoreModalCard({ store, index, isClosest }: { store: StoreData; index: 
       initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.35, delay: index * 0.08 }}
-      className="group relative flex flex-col overflow-hidden border-r border-b border-black/5 last:border-r-0 cursor-pointer"
+      className="group relative flex flex-col overflow-hidden border-b border-black/5 sm:odd:not-last:border-r cursor-pointer"
     >
       {/* Imagen */}
       <div className="relative w-full h-52 overflow-hidden bg-[#063547]/10">
@@ -281,7 +281,7 @@ function StoreModalCard({ store, index, isClosest }: { store: StoreData; index: 
           alt={store.title}
           fill
           className="object-cover transition-transform duration-700 group-hover:scale-105"
-          sizes="(max-width: 640px) 100vw, 33vw"
+          sizes="(min-width: 976px) 448px, (min-width: 640px) calc(50vw - 40px), calc(100vw - 32px)"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#063547]/70 via-transparent to-transparent" />
         {isClosest && (
