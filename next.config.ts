@@ -72,7 +72,7 @@ const nextConfig: NextConfig = {
   },
   experimental: {
     serverActions: {
-      allowedOrigins: ['72.167.42.216', 'localhost:3000'],
+      allowedOrigins: ['socadocafe.com', 'www.socadocafe.com', '72.167.42.216', 'localhost:3000'],
     },
   },
 }
