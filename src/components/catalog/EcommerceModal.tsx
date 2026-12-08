@@ -52,6 +52,17 @@ const STORE_COORDS: Record<string, { lat: number, lng: number }> = {
   "el-rosal": { lat: 10.490482, lng: -66.8643428 },
 };
 
+function hasOrderLink(value: unknown): value is string {
+  if (typeof value !== "string") return false;
+
+  try {
+    const { protocol } = new URL(value);
+    return protocol === "https:" || protocol === "http:";
+  } catch {
+    return false;
+  }
+}
+
 function getDistanceInKm(lat1: number, lon1: number, lat2: number, lon2: number) {
   const R = 6371; // Radius of the earth in km
   const dLat = (lat2 - lat1) * (Math.PI / 180);
@@ -79,19 +90,21 @@ export function EcommerceModal({ isOpen, onClose }: EcommerceModalProps) {
   useEffect(() => {
     if (!isOpen) return;
     fetch("/api/stores?limit=100")
-      .then((r) => r.json())
+      .then((response) => {
+        if (!response.ok) throw new Error("No se pudieron cargar las tiendas");
+        return response.json();
+      })
       .then((data) => {
-        if (data?.docs?.length > 0) {
-          const allowedStoreIds = ["las-mercedes", "la-trinidad", "el-rosal"];
+        if (Array.isArray(data?.docs)) {
           const mapped: StoreData[] = data.docs
-            .filter((doc: any) => allowedStoreIds.includes(doc.storeId || doc.id))
+            .filter((doc: any) => hasOrderLink(doc?.link))
             .map((doc: any) => ({
               id: doc.storeId || doc.id,
               title: doc.title,
               subtitle: doc.subtitle || "ubicación",
               location: doc.location,
               schedule: doc.schedule,
-              link: doc.link,
+              link: doc.link.trim(),
               images: Array.isArray(doc.images)
                 ? doc.images.map((imgObj: any) =>
                     typeof imgObj.image === "string" ? imgObj.image : imgObj.image?.url || ""
