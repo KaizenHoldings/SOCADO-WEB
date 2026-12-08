@@ -224,9 +224,10 @@ export default function EnlacesPage() {
       {/* Menú / Tienda Modal */}
       <Modal isOpen={activeModal === "menu"} onClose={() => setActiveModal(null)} title="Selecciona una tienda">
         <div className="flex flex-col items-center mt-4">
-          <StoreButton title="Las Mercedes" href="https://lasmercedes.socadocafe.com" onZonasClick={() => openModal("zonas_mercedes")} />
-          <StoreButton title="La Trinidad" href="https://latrinidad.socadocafe.com" onZonasClick={() => openModal("zonas_trinidad")} />
-          <StoreButton title="El Rosal" href="https://elrosal.socadocafe.com" onZonasClick={() => openModal("zonas_rosal")} />
+          <StoreButton title="Las Mercedes" href="https://tienda.socadocafe.com/lasmercedes/" onZonasClick={() => openModal("zonas_mercedes")} />
+          <StoreButton title="La Trinidad" href="https://tienda.socadocafe.com/latrinidad/" onZonasClick={() => openModal("zonas_trinidad")} />
+          <StoreButton title="El Rosal" href="https://tienda.socadocafe.com/elrosal/" onZonasClick={() => openModal("zonas_rosal")} />
+          <StoreButton title="BNC La Castellana" href="https://tienda.socadocafe.com/torrebnc/" />
         </div>
       </Modal>
 

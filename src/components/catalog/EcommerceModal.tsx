@@ -50,6 +50,7 @@ const STORE_COORDS: Record<string, { lat: number, lng: number }> = {
   "las-mercedes": { lat: 10.4792754, lng: -66.8587448 },
   "la-trinidad": { lat: 10.4343333, lng: -66.8603937 },
   "el-rosal": { lat: 10.490482, lng: -66.8643428 },
+  BNC: { lat: 10.4980477, lng: -66.852368 },
 };
 
 function hasOrderLink(value: unknown): value is string {
