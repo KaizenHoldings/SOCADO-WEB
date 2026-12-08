@@ -16,7 +16,7 @@ const STORES = [
   { label: "las mercedes", href: "https://lasmercedes.socadocafe.com" },
   { label: "la trinidad", href: "https://latrinidad.socadocafe.com" },
   { label: "el rosal", href: "https://elrosal.socadocafe.com" },
-  { label: "bnc", href: "https://tienda.socadocafe.com/torrebnc/" },
+  { label: "BNC la castellana", href: "https://tienda.socadocafe.com/torrebnc/" },
 ];
 
 export function Footer() {
