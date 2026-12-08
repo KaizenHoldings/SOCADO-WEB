@@ -49,7 +49,13 @@ export default async function WorkclubPage() {
           <Descripcion />
           <PasoAPaso />
           <Paquetes groups={groups} />
-          <Faq />
+
+          { 
+
+            /*
+            <Faq />
+            */
+          }
           <Reglas />
           <Cierre />
         </div>
